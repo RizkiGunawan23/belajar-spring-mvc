@@ -1,0 +1,48 @@
+package rizkigunawan.spring.mvc.controller;
+
+import java.io.IOException;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
+
+import jakarta.servlet.http.HttpServletResponse;
+import rizkigunawan.spring.mvc.service.HelloService;
+
+@Controller
+public class HelloController {
+
+    @Autowired
+    private HelloService helloService;
+
+    @GetMapping("/hello")
+    public void helloWorld(
+        @RequestParam(name = "name", required = false, defaultValue = "Guest") String name, 
+        HttpServletResponse response
+    ) throws IOException {
+        String responseBody = helloService.hello(name);
+        response.getWriter().println(responseBody);
+    }
+
+    @GetMapping("/web/hello")
+    public ModelAndView hello(
+        @RequestParam(
+            name = "name", 
+            required = false, 
+            defaultValue = "Guest"
+        ) String name
+    ) {
+        return new ModelAndView(
+            "hello",
+            Map.of(
+                "title", "Belajar View",
+                "name", name
+            )
+        );
+    }
+    
+
+}
